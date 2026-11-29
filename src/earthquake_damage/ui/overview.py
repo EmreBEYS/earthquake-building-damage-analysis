@@ -77,6 +77,13 @@ DATA_SOURCES = {
         "path": "data/external/building_change/buildings_2022.geojson",
         "terms": "ODbL 1.0; © OpenStreetMap katkıcıları",
     },
+    "osm_change_2022_2023": {
+        "name": "OSM haritalama değişimi 2022→2023",
+        "role": "3.627 → 48.371 OSM binası; haritalama çabası, inşaat/yıkım değil",
+        "sprint": "00-18",
+        "path": "data/dashboard/sprint_00-18/building_change_2022_2023.geojson",
+        "terms": "ODbL 1.0; © OpenStreetMap katkıcıları",
+    },
     "osm_2023": {
         "name": "OSM bina kesiti 2023-02-24",
         "role": "Deprem sonrası bina ayak izleri (yerel)",
@@ -109,7 +116,7 @@ DATA_SOURCES = {
 
 # Which datasets describe each period on the period selector.
 PERIOD_SOURCES = {
-    "2022": ("osm_2022", "change_2022_2023"),
+    "2022": ("osm_2022", "osm_change_2022_2023", "change_2022_2023"),
     "2023": ("official", "emsr648", "predictions", "osm_2023", "change_2022_2023"),
     "2026": ("osm_2026", "reconstruction"),
 }

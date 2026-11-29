@@ -13,6 +13,12 @@
 - [x] 56 algoritma/regresyon testi, Ruff, çıplak dashboard açılışı ve proje kontrolü geçti.
 - [x] Tam pytest paketi ve iki Streamlit AppTest GitHub CI Linux ortamında geçti.
 - [x] Yöntem, yeniden üretim, kaynak, sınırlılık ve gerçek ölçümler belgelendi.
-- [ ] Tarihli ohsome 2022/2023 bina kesitleri edinilemedi; OSM değişim alt iş akışı engelli.
+- [x] ohsome 403 verdiği için 2022-12-31 ve 2023-12-31 OSM kesitleri Overpass attic sorgularıyla
+  18 karoda edinildi (29 Kasım 2026); kaynak, `osm_base` ve SHA-256 yan dosyalara yazıldı.
+- [x] IoU sınıflandırması, mahalle özeti, Copernicus örtüşmesi ve eşik duyarlılığı üretildi;
+  `validation_report.json` durumu `completed_mapping_change_only`.
+- [x] 2022 kapsamının seyrekliği (3.627 → 48.371) belgelendi; `newly_mapped` inşaat, `unmatched`
+  yıkım olarak yorumlanmadı.
+- [x] Dashboard değişim katmanı sınıf renkleri, kesit sayıları ve haritalama uyarısıyla güncellendi.
 - [ ] Spektral eşikler bağımsız saha/çok yüksek çözünürlüklü görüntüyle kalibre edilmedi.
 - [ ] 10 m Sentinel-2 çıktısı bina güvenliği veya bina bazlı hasar kararı olarak doğrulanmadı.

@@ -44,7 +44,7 @@ Başlıca bulgular:
 |---|---|---|
 | Bakanlık hasar tespit PDF'leri | 87 PDF → 46.563 kayıt, 6 sınıf | 00-08/09/15 |
 | Copernicus EMSR648 AOI05 | 3.617 yapı alanı poligonu, 4 sınıf | 00-12/14 |
-| OSM bina kesitleri (Overpass attic) | 2023-02-24: 60.598 · 2026-07-27: 57.468 · 2022-12-31: indiriliyor | 00-18/19 |
+| OSM bina kesitleri (Overpass attic) | 2022-12-31: 3.627 · 2023-12-31: 48.371 (00-18) · 2023-02-24: 60.598 · 2026-07-27: 57.468 (00-19) | 00-18/19 |
 | Sentinel-2 L2A | 2022-12-31, 2023-02-24, 2026-03-05 | 00-13/18/19 |
 | Mahalle ve ilçe sınırları | 87 mahalle (OSM), 2 ilçe (geoBoundaries) | 00-12/21 |
 
@@ -77,7 +77,9 @@ Ayrıntılar ve lisanslar: [`data-sources.md`](data-sources.md), `data/inventory
 - **00-16:** Kayıtlı modellerin rastgele tabakalı ve 1 km mekânsal gruplu testle yeniden
   değerlendirilmesi; sızıntı ve sınıf dengesizliği denetimi.
 - **00-17:** Bina düzeyi tahmin katmanı (3.617 poligon, 171 düşük güven).
-- **00-18:** 2022→2023 Sentinel-2 spektral değişim taraması, ofset düzeltmeli.
+- **00-18:** 2022→2023 Sentinel-2 spektral değişim taraması (ofset düzeltmeli) ve tarihli OSM
+  kesit karşılaştırması. OSM'de bina sayısı 3.627'den 48.371'e çıktı; fark haritalama çabasıdır,
+  inşaat veya yıkım değildir.
 - **00-19:** 2023→2026 tarihli OSM ayak izlerinin IoU ile bire bir eşleştirilmesi ve mevsim
   eşli Sentinel-2 kanıtı.
 - **00-20:** Mahalle karşılaştırma tablosu; queen komşulukla Moran's I, LISA ve Getis-Ord Gi*;
@@ -176,8 +178,6 @@ Tam liste: [`limitations.md`](limitations.md). Özetle:
   doğrulamak ve spektral eşikleri kalibre etmek.
 - Resmî kayıtları adres düzeyinde konumlandırmanın lisans ve gizlilik koşullarını araştırmak.
 - Alternatif bölümlemelerle (grid, H3) MAUP duyarlılık analizi yapmak.
-- 2022 OSM kesiti tamamlandığında 00-18 bina değişim analizini çalıştırmak; sonucu
-  haritalama artışı olarak yorumlamak.
 
 ## 8. Demo
 
