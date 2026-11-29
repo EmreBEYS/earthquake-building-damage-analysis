@@ -118,6 +118,7 @@ def test_change_outputs_never_carry_damage_fields():
 
 
 @pytest.mark.parametrize(("report", "key", "folder"), [
+    ("reports/sprint_00-18/validation_report.json", "outputs_sha256", "sprint_00-18"),
     ("reports/sprint_00-19/reconstruction_validation.json", "outputs_sha256", "sprint_00-19"),
     ("reports/sprint_00-20/spatial_analysis_validation.json", "outputs_sha256", "sprint_00-20"),
 ])
@@ -148,7 +149,7 @@ def test_hotspot_columns_are_internally_consistent():
         assert (p[table[f"{variable}__gi_fdr"]] < 0.05).all()
 
 
-@pytest.mark.parametrize("folder", ["data/dashboard/sprint_00-19", "data/dashboard/sprint_00-20",
+@pytest.mark.parametrize("folder", ["data/dashboard/sprint_00-18", "data/dashboard/sprint_00-19", "data/dashboard/sprint_00-20",
                                     "data/dashboard/sprint_00-21", "data/dashboard/sprint_00-22",
                                     "reports/sprint_00-23"])
 def test_pipeline_csvs_use_lf_line_endings(folder):

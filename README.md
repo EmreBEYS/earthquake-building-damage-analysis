@@ -630,8 +630,12 @@ Current status: the satellite screening is complete with real pixels; 80.86% of 
 jointly valid after SCL masking. After the reflectance-offset fix (28 November 2026) the screening
 yields 22,048 candidate components (21.7564 km², 13.0% of valid area); the earlier 6,017 figure
 was an artefact of ignoring the −0.1 L2A offset. Candidates are screening results, not
-damaged-building counts. The dated OSM snapshot workflow remains blocked by source
-access, so no OSM construction/demolition result is claimed. Large raster clips remain ignored.
+damaged-building counts. The dated OSM snapshots (2022-12-31 and 2023-12-31, Overpass attic
+queries, completed 29 November 2026) are dominated by coverage growth: 3,627 → 48,371 buildings,
+so 44,591 of 49,998 analysis units are `newly_mapped`. This is post-earthquake mapping effort,
+not construction; the 164 `unmatched` 2022 buildings cluster in two neighbourhoods and mostly in
+EMSR648 "No visible damage" areas, so they are not a demolition count either. Large raster clips
+remain ignored.
 See [method](docs/sprints/sprint-00-18.md) and
 [checklist](docs/sprints/sprint-00-18-checklist.md).
 

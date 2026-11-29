@@ -106,8 +106,18 @@ February masked reconstruction change. Clips are stored under ignored
 - Timestamps: 2023-02-24T00:00:00Z (60,598 ways) and 2026-07-27T00:00:00Z (57,468 ways).
 - Downloaded 25–28 November 2026 as 16 resumable tiles; merged snapshots and their query,
   `osm_base` and SHA-256 sidecars stay under ignored `data/external/reconstruction/osm/`.
-- The ohsome `elements/geometry` endpoint used by Sprint 00-18 returned HTTP 403 for every
-  extraction request on 25 November 2026.
+- The ohsome `elements/geometry` endpoint first planned for Sprint 00-18 returned HTTP 403 for
+  every extraction request on 25 November 2026.
+
+### Dated OSM building snapshots (Sprint 00-18)
+
+- Source: the same Overpass attic downloader, endpoints `maps.mail.ru`, `overpass.private.coffee`
+  and `overpass-api.de` (tried in that order); licence ODbL 1.0, © OpenStreetMap contributors.
+- Timestamps: 2022-12-31T00:00:00Z (3,627 buildings in scope) and 2023-12-31T00:00:00Z
+  (48,371 buildings).
+- Downloaded 28–29 November 2026 as 18 resumable tiles under ignored
+  `data/external/building_change/`; the derived layers in `data/dashboard/sprint_00-18/` are
+  committed.
 - Snapshots record mapping state, not a physical survey date.
 
 ## 4. Deliberately pending or excluded

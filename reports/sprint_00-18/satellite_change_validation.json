@@ -132,7 +132,7 @@
   },
   "outputs_sha256": {
     "pre_post_change_map.geojson": "0cc78694f05c4a144733f6e152a253370846447fe89a5e0fdd14aa3bf57c2182",
-    "satellite_emsr648_comparison.csv": "5abc3756431035806b678be37122364d75c19271b81932dfe64175c602ab491f"
+    "satellite_emsr648_comparison.csv": "20a22ad9325312412fd0776d9cb7c4042260f633cc75ecf175d18d87ffcdf8c3"
   },
   "roundtrip_valid": true,
   "limitations": [

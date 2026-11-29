@@ -54,11 +54,11 @@ def test_period_selector_switches_home_map(period) -> None:
     assert not app.exception
 
 
-def test_change_page_handles_missing_snapshots() -> None:
+def test_change_page_handles_missing_change_map() -> None:
     app = open_page("Karşılaştırma", "2022–2023 Değişim Analizi")
     assert not app.exception
-    if not (ROOT / "data/external/building_change/buildings_2022.geojson").exists():
-        assert any("veri dosyası henüz yok" in item.value for item in app.caption)
+    if not (ROOT / "data/dashboard/sprint_00-18/building_change_2022_2023.geojson").exists():
+        assert any("2022 ve 2023 bina kesitlerini edinmek" in item.value for item in app.info)
 
 
 def test_reconstruction_page_renders_with_or_without_outputs() -> None:

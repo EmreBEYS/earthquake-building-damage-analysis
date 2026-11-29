@@ -1,13 +1,64 @@
 {
-  "status": "blocked",
-  "error_type": "ConnectError",
-  "reason": "[Errno 8] nodename nor servname provided, or not known",
+  "status": "completed_mapping_change_only",
+  "before": {
+    "source_count": 3627,
+    "invalid_before_repair": 0,
+    "collapsed_excluded": 0,
+    "selected": 3627
+  },
+  "after": {
+    "source_count": 48371,
+    "invalid_before_repair": 0,
+    "collapsed_excluded": 0,
+    "selected": 48371
+  },
+  "counts": {
+    "newly_mapped": 44591,
+    "uncertain": 3244,
+    "unchanged": 1097,
+    "geometry_changed": 902,
+    "unmatched": 164
+  },
+  "generated_at_utc": "2026-11-29T18:59:58.117248+00:00",
+  "inputs_sha256": {
+    "data\\external\\building_change\\buildings_2022.geojson": "b22cd60f5db685c21fee3631692064188a07f58d3b4725294341d28f2c4fc3b4",
+    "data\\external\\building_change\\buildings_2023.geojson": "ba76fed7b7aef96391f8959df9e96bc649f906e6e1c3994d8a4564b4b6d5d261",
+    "data\\external\\building_change\\districts.geojson": "8e7594ab12d916e3b93f920475a300c364dfb94a0e40bfa6d55f43aff0c7fd97",
+    "data\\dashboard\\sprint_00-12\\aoi05_neighborhoods.geojson": "98dd5a12a75b98eba4bb2a87c3abd39f6d9ba991bea0586d3c423522ecaf265e",
+    "data\\dashboard\\sprint_00-12\\copernicus_damage_polygons.geojson": "82f15fe31f22ccc3ad701e72316f29971370e56df1e01eb06ec51c44b96a6ca5"
+  },
+  "outputs_sha256": {
+    "buildings_2022.geojson": "3dcbf2c665b1e3842d57d8d56d5a436473ffb0e0e19ec8e5f394529020fd9ab1",
+    "buildings_2023.geojson": "712f80ecd84d983d64d0c6ec3814c7e752cb491a29becdcc175dc0133545cb01",
+    "building_change_2022_2023.geojson": "641edda3daad61116ba3b3ab447e6e92c2129a2969fd4c570ca3cf7fa28c1b73",
+    "building_change_2022_2023.parquet": "a7b1697d354564f071196d5fb7f9502443702028879474f0ed2a9eb252e2704e",
+    "copernicus_overlap_comparison.csv": "d63bc4843dcbd8696293c6b9ebad1566e858cf5337164c11fde98ecfd965b8ea",
+    "neighborhood_change_summary.csv": "8e85a0982f6a8bb1d3a051aae70947fb5c7f169bdeb16b26c1cd8899473e954e",
+    "pre_post_change_map.geojson": "0cc78694f05c4a144733f6e152a253370846447fe89a5e0fdd14aa3bf57c2182",
+    "satellite_emsr648_comparison.csv": "20a22ad9325312412fd0776d9cb7c4042260f633cc75ecf175d18d87ffcdf8c3"
+  },
+  "versions": {
+    "geopandas": "1.2.0",
+    "shapely": "2.2.0",
+    "pyarrow": "26.0.0",
+    "pyproj": "3.7.2",
+    "pandas": "3.0.6"
+  },
   "config": {
     "timestamps": {
       "2022": "2022-12-31T00:00:00Z",
       "2023": "2023-12-31T00:00:00Z"
     },
-    "endpoint": "https://api.ohsome.org/v1/elements/geometry",
+    "endpoints": [
+      "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "https://overpass.private.coffee/api/interpreter",
+      "https://overpass-api.de/api/interpreter"
+    ],
+    "tiles_per_axis": 3,
+    "rejected_endpoint": {
+      "url": "https://api.ohsome.org/v1/elements/geometry",
+      "reason": "HTTP 403 for every data-extraction request on 2026-11-25"
+    },
     "bbox": [
       38.210286,
       38.287227,
@@ -23,5 +74,33 @@
     "output_directory": "data/dashboard/sprint_00-18",
     "district_boundaries": "data/external/building_change/districts.geojson"
   },
-  "results_generated": false
+  "comparison_pairs": 39300,
+  "district_boundary_sha256": "8e7594ab12d916e3b93f920475a300c364dfb94a0e40bfa6d55f43aff0c7fd97",
+  "source_semantics": "Mapping changes between December 31 snapshots; not earthquake damage",
+  "summary_total": 49998,
+  "roundtrip_valid": true,
+  "threshold_sensitivity_raw_matching": {
+    "0.3": {
+      "newly_mapped": 44636,
+      "uncertain": 2292,
+      "geometry_changed": 1355,
+      "unchanged": 1098,
+      "unmatched": 164
+    },
+    "0.5": {
+      "newly_mapped": 44636,
+      "uncertain": 3198,
+      "unchanged": 1098,
+      "geometry_changed": 902,
+      "unmatched": 164
+    },
+    "0.7": {
+      "newly_mapped": 44636,
+      "uncertain": 4578,
+      "unchanged": 1098,
+      "geometry_changed": 212,
+      "unmatched": 164
+    }
+  },
+  "limitations": "Not causal earthquake attribution; no demolition or construction labels. Copernicus overlap pairs are spatial associations, not accuracy measurements."
 }

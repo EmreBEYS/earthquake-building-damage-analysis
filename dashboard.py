@@ -240,12 +240,15 @@ def section_home() -> None:
     with change_col, st.container(border=True):
         st.markdown('<div class="panel-title">Zaman içinde değişim</div>', unsafe_allow_html=True)
         recon = read_json("reports/sprint_00-19/reconstruction_validation.json")
-        osm_2022 = source_status(ROOT, "osm_2022")
+        change_audit = read_json("reports/sprint_00-18/validation_report.json") or {}
+        before_2022 = (change_audit.get("before") or {}).get("selected")
         c2022, c2023, c2026 = st.columns(3)
-        c2022.metric("2022 · OSM binası", "kesit var" if osm_2022["available"] else "—",
-                     help="2022-12-31 OSM bina kesiti (Sprint 00-18).")
-        if not osm_2022["available"]:
-            c2022.caption("2022 kesiti indiriliyor; Overpass yoğun.")
+        c2022.metric("2022 · OSM binası", format_int(before_2022) if before_2022 else "—",
+                     help="31 Aralık 2022 OSM kesiti (Sprint 00-18, AOI05 kutusu içindeki ilçe "
+                          "alanı). Deprem öncesi OSM kapsamı seyrekti; bu sayı bina stoku "
+                          "değildir, sonraki kartlarla fark büyük ölçüde haritalama çabasıdır.")
+        if not before_2022:
+            c2022.caption("2022 kesiti henüz edinilmedi.")
         if recon:
             post = recon["osm"]["post_event"]["selected"]
             current = recon["osm"]["current"]["selected"]
@@ -417,11 +420,21 @@ def section_model_performance() -> None:
 # Sections from earlier sprints
 # ---------------------------------------------------------------------------
 
+# Sprint 00-18 OSM mapping-change classes: display label and colour.
+CHANGE_STATUS = {
+    "unchanged": ("değişmemiş", "#9CA3AF"),
+    "geometry_changed": ("geometrisi değişmiş", "#EAB308"),
+    "newly_mapped": ("yeni haritalanmış", "#22C55E"),
+    "unmatched": ("2023'te karşılığı yok", "#EF4444"),
+    "uncertain": ("belirsiz", "#A855F7"),
+    "spectral_change_candidate": ("aday alan", None),
+}
+
 
 def section_change_2022_2023() -> None:
     """2022–2023 Değişim Analizi"""
     st.header("2022–2023 Değişim Analizi")
-    show_sources("osm_2022", "change_2022_2023", "emsr648")
+    show_sources("osm_change_2022_2023", "change_2022_2023", "emsr648")
     st.info(
         "Tarihli OSM kesitleri haritalama durumunu; Sentinel-2 katmanı ise bulut maskeli "
         "NDVI, NDBI ve NBR farklarından türetilen spektral değişim adaylarını gösterir. "
@@ -444,6 +457,21 @@ def section_change_2022_2023() -> None:
             )
             with st.expander("Son teknik hata"):
                 st.code(audit.get("reason", "Veri eksik"), language=None)
+        elif audit.get("counts"):
+            before, after = audit["before"]["selected"], audit["after"]["selected"]
+            counts = audit["counts"]
+            c1, c2, c3, c4 = st.columns(4)
+            c1.metric("OSM binası · 2022-12-31", format_int(before))
+            c2.metric("OSM binası · 2023-12-31", format_int(after))
+            c3.metric("Yeni haritalanmış", format_int(counts.get("newly_mapped", 0)))
+            c4.metric("2023'te karşılığı yok", format_int(counts.get("unmatched", 0)))
+            st.warning(
+                f"2022 sonunda OSM'de bu alanda yalnız {format_int(before)} bina vardı; "
+                f"depremden sonraki gönüllü haritalama ile 2023 sonunda {format_int(after)} "
+                "oldu. Bu yüzden \"yeni haritalanmış\" sınıfı yeni inşaat değil, büyük ölçüde "
+                "deprem sonrası haritalama çabasıdır. Karşılığı olmayan 2022 binaları da "
+                "yıkım kanıtı değildir."
+            )
     if not (output / "building_change_2022_2023.geojson").exists():
         st.info("2022 ve 2023 bina kesitlerini edinmek için: "
                 "`python scripts/16_analyze_building_change.py --acquire`")
@@ -475,12 +503,16 @@ def section_change_2022_2023() -> None:
         for group in groups:
             subset = [dict(f, id=str(i)) for i, f in enumerate(features)
                       if f["properties"].get("status", label) == group]
+            group_label, group_color = CHANGE_STATUS.get(group, (group, color))
+            if label != "OSM haritalama değişimi" or group_color is None:
+                group_color = color
             figure.add_trace(go.Choroplethmap(
                 geojson={"type": "FeatureCollection", "features": subset},
                 locations=[f["id"] for f in subset], z=[1] * len(subset),
-                colorscale=[[0, color], [1, color]], showscale=False,
+                colorscale=[[0, group_color], [1, group_color]], showscale=False,
                 marker_opacity=0.55, marker_line_width=1,
-                name=label + " · " + group, showlegend=True,
+                name=f"{label} · {group_label} ({format_int(len(subset))})",
+                showlegend=True,
                 text=[json.dumps(f["properties"], ensure_ascii=False) for f in subset],
                 hovertemplate="%{text}<extra></extra>",
             ))
@@ -496,12 +528,14 @@ def section_change_2022_2023() -> None:
     if satellite_report_path.exists():
         satellite_report = json.loads(satellite_report_path.read_text(encoding="utf-8"))
         col1, col2, col3, col4 = st.columns(4)
-        col1.metric("Ortak geçerli AOI", f"{satellite_report['cloud_mask']['joint_valid_aoi_percent']:.1f}%")
-        col2.metric("Aday bileşen", f"{satellite_report['candidate_components']:,}")
-        col3.metric("Aday alan", f"{satellite_report['candidate_area_m2'] / 1_000_000:.2f} km²")
+        col1.metric("Ortak geçerli AOI",
+                    format_pct(satellite_report["cloud_mask"]["joint_valid_aoi_percent"] / 100))
+        col2.metric("Aday bileşen", format_int(satellite_report["candidate_components"]))
+        col3.metric("Aday alan",
+                    f"{satellite_report['candidate_area_m2'] / 1_000_000:.2f} km²".replace(".", ","))
         col4.metric(
             "EMSR648 kesişen poligon",
-            f"{satellite_report['emsr648_polygons_with_candidate_pixels']:,}",
+            format_int(satellite_report["emsr648_polygons_with_candidate_pixels"]),
         )
         st.dataframe(
             pd.DataFrame(satellite_report["emsr648_by_damage_grade"]),
